@@ -8,12 +8,14 @@ import aurora.supply_wok.platform.profiles.domain.repositories.ProfileRepository
 import aurora.supply_wok.platform.profiles.interfaces.events.SupplierProfileSyncRequestedIntegrationEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 /**
  * Default profile command service implementation.
  */
 @Service
+@Transactional
 public class ProfileCommandServiceImpl implements ProfileCommandService {
 
     private final ProfileRepository profileRepository;
